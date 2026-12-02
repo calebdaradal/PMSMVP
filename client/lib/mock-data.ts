@@ -435,6 +435,211 @@ export const myTasks: MyTask[] = [
   },
 ];
 
+/** Full task records for My Tasks, so the shared detail panel can open them. */
+export const myTaskRecords: Task[] = myTasks.map((m) => {
+  const known = haulrTasks.find((t) => t.id === m.id);
+  if (known) return { ...known, assignee: "ren" };
+  return {
+    id: m.id,
+    title: m.title,
+    description: "Details for this task will appear here once they are added.",
+    project: m.project,
+    assignee: "ren",
+    status: m.status,
+    priority: m.priority,
+    due: m.due,
+    subtasks: [],
+    attachments: [],
+  };
+});
+
+export type NotificationType =
+  | "assigned"
+  | "mention"
+  | "deadline"
+  | "overdue"
+  | "update"
+  | "membership";
+
+export interface AppNotification {
+  id: string;
+  type: NotificationType;
+  who?: string;
+  text: string;
+  target: string;
+  /** Route the notification links to. */
+  to: string;
+  time: string;
+  group: "Today" | "Earlier";
+  read: boolean;
+}
+
+export const notifications: AppNotification[] = [
+  {
+    id: "n1",
+    type: "mention",
+    who: "alex",
+    text: "mentioned you in a comment on",
+    target: "Review API requirements",
+    to: "/projects/haulr",
+    time: "12 min ago",
+    group: "Today",
+    read: false,
+  },
+  {
+    id: "n2",
+    type: "deadline",
+    text: "is due tomorrow:",
+    target: "Review API requirements",
+    to: "/projects/haulr",
+    time: "1 h ago",
+    group: "Today",
+    read: false,
+  },
+  {
+    id: "n3",
+    type: "membership",
+    who: "maya",
+    text: "added you to project",
+    target: "Onboarding Revamp",
+    to: "/projects/onboarding-revamp",
+    time: "3 h ago",
+    group: "Today",
+    read: false,
+  },
+  {
+    id: "n4",
+    type: "overdue",
+    text: "is overdue:",
+    target: "Confirm invoice export format",
+    to: "/my-tasks",
+    time: "Yesterday",
+    group: "Earlier",
+    read: true,
+  },
+  {
+    id: "n5",
+    type: "update",
+    who: "priya",
+    text: "moved a task to In Review:",
+    target: "Delivery window picker",
+    to: "/projects/haulr",
+    time: "Yesterday",
+    group: "Earlier",
+    read: true,
+  },
+  {
+    id: "n6",
+    type: "assigned",
+    who: "maya",
+    text: "assigned you to",
+    target: "Driver app handoff notes",
+    to: "/projects/haulr",
+    time: "Nov 30",
+    group: "Earlier",
+    read: true,
+  },
+  {
+    id: "n7",
+    type: "update",
+    who: "sofia",
+    text: "changed the due date of",
+    target: "Write launch announcement",
+    to: "/my-tasks",
+    time: "Nov 29",
+    group: "Earlier",
+    read: true,
+  },
+];
+
+export type AppRole = "Admin" | "Project Manager" | "Member";
+export const APP_ROLES: AppRole[] = ["Admin", "Project Manager", "Member"];
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: AppRole;
+  active: boolean;
+  lastActive: string;
+  tone: string;
+}
+
+export const adminUsers: AdminUser[] = [
+  {
+    id: "ren",
+    name: "Ren Suzuki",
+    email: "ren.suzuki@company.com",
+    role: "Admin",
+    active: true,
+    lastActive: "Just now",
+    tone: "bg-teal-700",
+  },
+  {
+    id: "maya",
+    name: "Maya Okafor",
+    email: "maya.okafor@company.com",
+    role: "Project Manager",
+    active: true,
+    lastActive: "2 h ago",
+    tone: "bg-amber-600",
+  },
+  {
+    id: "sofia",
+    name: "Sofia Lindqvist",
+    email: "sofia.lindqvist@company.com",
+    role: "Project Manager",
+    active: true,
+    lastActive: "Yesterday",
+    tone: "bg-emerald-700",
+  },
+  {
+    id: "alex",
+    name: "Alex Rivera",
+    email: "alex.rivera@company.com",
+    role: "Member",
+    active: true,
+    lastActive: "12 min ago",
+    tone: "bg-sky-700",
+  },
+  {
+    id: "priya",
+    name: "Priya Nair",
+    email: "priya.nair@company.com",
+    role: "Member",
+    active: true,
+    lastActive: "1 h ago",
+    tone: "bg-rose-700",
+  },
+  {
+    id: "tom",
+    name: "Tom Becker",
+    email: "tom.becker@company.com",
+    role: "Member",
+    active: true,
+    lastActive: "Yesterday",
+    tone: "bg-indigo-700",
+  },
+  {
+    id: "jun",
+    name: "Jun Watanabe",
+    email: "jun.watanabe@company.com",
+    role: "Member",
+    active: false,
+    lastActive: "Oct 14",
+    tone: "bg-slate-600",
+  },
+  {
+    id: "elena",
+    name: "Elena Petrova",
+    email: "elena.petrova@company.com",
+    role: "Member",
+    active: true,
+    lastActive: "3 days ago",
+    tone: "bg-fuchsia-700",
+  },
+];
+
 export interface ActivityItem {
   who: string;
   text: string;

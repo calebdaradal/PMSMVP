@@ -9,7 +9,12 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AppLayout from "./components/app/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import ProjectDetail from "./pages/ProjectDetail";
-import Placeholder from "./pages/Placeholder";
+import Projects from "./pages/Projects";
+import MyTasks from "./pages/MyTasks";
+import Notifications from "./pages/Notifications";
+import Administration from "./pages/Administration";
+import Settings from "./pages/Settings";
+import SignIn from "./pages/SignIn";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,14 +26,15 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          <Route path="/sign-in" element={<SignIn />} />
           <Route element={<AppLayout />}>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/projects" element={<Placeholder />} />
+            <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:projectId" element={<ProjectDetail />} />
-            <Route path="/my-tasks" element={<Placeholder />} />
-            <Route path="/notifications" element={<Placeholder />} />
-            <Route path="/administration" element={<Placeholder />} />
-            <Route path="/settings" element={<Placeholder />} />
+            <Route path="/my-tasks" element={<MyTasks />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/administration" element={<Administration />} />
+            <Route path="/settings" element={<Settings />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Route>

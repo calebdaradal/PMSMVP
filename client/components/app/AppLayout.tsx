@@ -414,9 +414,11 @@ export default function AppLayout() {
                   </p>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Sign out
+                <DropdownMenuItem asChild>
+                  <Link to="/sign-in">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sign out
+                  </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
